@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - PJOK Kelas IV</title>
+<style>
+  :root {
+    --primary: #059669;
+    --primary-dark: #047857;
+    --secondary: #0284c7;
+    --accent: #f59e0b;
+    --success: #059669;
+    --success-bg: #d1fae5;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #d1fae5 0%, #e0f2fe 50%, #fef3c7 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: 92px;
+  }
+  .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(135deg, #065f46 0%, #059669 52%, #0284c7 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(5, 150, 105, 0.28);
+    margin-bottom: 18px;
+    border: 3px solid #fff;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fef08a;
+    color: #064e3b;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .hero-title { font-size: 1.42rem; font-weight: 900; line-height: 1.25; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .hero-sub { font-size: 1.04rem; font-weight: 800; margin-top: 8px; color: #fef08a; }
+  .hero-year { font-size: 0.9rem; margin-top: 4px; opacity: 0.95; font-weight: 600; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    border: 2px solid #a7f3d0;
+    margin-bottom: 16px;
+  }
+
+  /* Login Form */
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; font-size: 0.98rem; }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: #f8fafc;
+  }
+  .form-input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15); }
+  .info-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+  .pill { background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 14px; padding: 13px 18px;
+    font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #047857, #059669); color: #fff; box-shadow: 0 4px 12px rgba(5,150,105,0.3); width: 100%; font-size: 1.06rem; }
+  .btn-success { background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+  .btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+  .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+  .btn-outline { background: #fff; color: #334155; border: 2px solid #cbd5e1; }
+  .btn-sm { padding: 8px 13px; font-size: 0.86rem; border-radius: 10px; }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky; top: 8px; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-radius: 16px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid #a7f3d0;
+    margin-bottom: 14px;
+  }
+  .timer-box {
+    background: #fef3c7; color: #b45309; border: 2px solid #fcd34d;
+    padding: 6px 12px; border-radius: 12px; font-weight: 900; font-size: 0.96rem;
+    display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;
+  }
+  .timer-box.urgent { background: #fee2e2; color: #dc2626; border-color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+
+  /* Question Meta */
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px dashed #e2e8f0; }
+  .q-num-badge { background: #047857; color: #fff; font-weight: 800; padding: 5px 14px; border-radius: 999px; font-size: 0.94rem; }
+  .q-type-badge { background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; }
+  .q-elem-badge { background: #fef3c7; color: #b45309; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
+
+  .q-text { font-size: 1.04rem; line-height: 1.65; color: #0f172a; font-weight: 600; margin-bottom: 14px; }
+  .stimulus-box {
+    background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
+    padding: 14px; margin-bottom: 14px; text-align: center;
+  }
+  .stimulus-caption { font-size: 0.86rem; color: #475569; font-weight: 700; margin-top: 8px; }
+
+  /* Options PG */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 15px;
+    background: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .option-item:hover { border-color: #34d399; background: #ecfdf5; }
+  .option-item.selected { border-color: #059669; background: #d1fae5; box-shadow: 0 3px 10px rgba(5,150,105,0.12); }
+  .option-item.correct-opt { border-color: #10b981 !important; background: #d1fae5 !important; }
+  .option-item.wrong-opt { border-color: #ef4444 !important; background: #fee2e2 !important; }
+  .opt-marker {
+    min-width: 34px; height: 34px; border-radius: 10px;
+    background: #f1f5f9; color: #334155; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 0.98rem;
+    border: 1.5px solid #cbd5e1;
+  }
+  .option-item.selected .opt-marker { background: #059669; color: #fff; border-color: #059669; }
+  .opt-label-text { font-size: 0.99rem; line-height: 1.48; font-weight: 600; padding-top: 4px; flex: 1; }
+
+  /* Text Inputs for Isian / Uraian */
+  .input-boxes-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .sub-input-group { background: #f8fafc; padding: 12px; border-radius: 14px; border: 1.5px solid #cbd5e1; }
+  .sub-input-label { font-size: 0.94rem; font-weight: 700; color: #065f46; margin-bottom: 6px; display: block; }
+  .answer-input, .answer-textarea {
+    width: 100%; padding: 11px 14px; border: 2px solid #94a3b8; border-radius: 12px;
+    font-size: 1rem; font-weight: 600; background: #fff;
+  }
+  .answer-textarea { min-height: 72px; resize: vertical; line-height: 1.45; }
+  .answer-input:focus, .answer-textarea:focus { outline: none; border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.15); }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px; border-radius: 16px; padding: 15px 16px;
+    border-width: 2.5px; border-style: solid; animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+  .feedback-wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+  .feedback-title { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .feedback-exp { font-size: 0.95rem; line-height: 1.55; color: #1e293b; background: rgba(255,255,255,0.88); padding: 11px 13px; border-radius: 10px; margin-top: 6px; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: #ffffff; border-top: 2px solid #e2e8f0;
+    padding: 10px 14px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .bottom-nav-inner { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Map Grid */
+  .map-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; margin-top: 10px;
+  }
+  @media (max-width: 480px) { .map-grid { grid-template-columns: repeat(5, 1fr); } }
+  .map-btn {
+    aspect-ratio: 1; border-radius: 10px; border: 2px solid #cbd5e1;
+    background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #334155;
+  }
+  .map-btn.active { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.25); }
+  .map-btn.answered-correct { background: #10b981; color: #fff; border-color: #059669; }
+  .map-btn.answered-wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 22px; max-width: 420px; width: 100%;
+    padding: 24px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    border: 3px solid #fde68a;
+  }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+  /* Result Screen */
+  .score-circle {
+    width: 142px; height: 142px; border-radius: 50%;
+    background: linear-gradient(135deg, #065f46, #0284c7);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 14px auto; border: 6px solid #fef08a; box-shadow: 0 10px 25px rgba(6,95,70,0.3);
+  }
+  .score-val { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+  .score-lbl { font-size: 0.85rem; font-weight: 700; opacity: 0.92; margin-top: 4px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .stat-box { padding: 14px; border-radius: 16px; text-align: center; font-weight: 800; }
+  .stat-correct { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
+  .stat-wrong { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO HEADER -->
+  <div class="hero-card">
+    <div class="hero-badge">ASESMEN SUMATIF AKHIR SEMESTER 1 • KURIKULUM MERDEKA</div>
+    <div class="hero-title">
+      APLIKASI SEDERHANA<br>
+      LATIHAN SOAL ASAS 1<br>
+      SEKOLAH DASAR
+    </div>
+    <div class="hero-sub">Kelas : IV (Empat) • PJOK</div>
+    <div class="hero-year">Tahun Ajaran 2026/2027</div>
+  </div>
+
+  <!-- SCREEN 1: IDENTITAS -->
+  <div id="screen-start" class="card">
+    <h2 style="text-align:center; color:#065f46; margin-bottom:6px; font-size:1.25rem;">Data Peserta Latihan</h2>
+    <p style="text-align:center; color:#64748b; font-size:0.92rem; margin-bottom:16px;">Isi nama lengkap dan kelasmu sebelum memulai latihan soal.</p>
+
+    <div class="info-pills">
+      <span class="pill">🏃 40 Soal (20 PG, 15 Isian, 5 Uraian)</span>
+      <span class="pill">⏱️ Waktu 120 Menit</span>
+      <span class="pill">🔊 Efek Suara Otomatis</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-nama">Nama Lengkap :</label>
+      <input type="text" id="input-nama" class="form-input" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="input-kelas">Kelas :</label>
+      <input type="text" id="input-kelas" class="form-input" value="IV" placeholder="Contoh: IV A / IV B" autocomplete="off">
+    </div>
+    <p id="start-error" style="color:#dc2626; font-weight:700; font-size:0.9rem; margin-bottom:12px; display:none;">⚠️ Harap isi Nama Lengkap dan Kelas terlebih dahulu!</p>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 Mulai Mengerjakan Soal</button>
+  </div>
+
+  <!-- SCREEN 2: EXAM -->
+  <div id="screen-exam" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div id="disp-student" style="font-weight:800; font-size:0.9rem; color:#1e293b;">Siswa</div>
+        <div id="disp-progress" style="font-size:0.8rem; color:#64748b; font-weight:700;">Terjawab: 0 / 40</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="toggleMap()">🗺️ Peta Soal</button>
+        <div id="timer-display" class="timer-box">⏱️ 02:00:00</div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Map -->
+    <div id="question-map-card" class="card hidden" style="padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#065f46; font-size:0.95rem;">Peta Nomor Soal (1 – 40)</strong>
+        <button class="btn btn-sm btn-outline" onclick="toggleMap()">Tutup ✕</button>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; margin-top:6px; font-weight:700;">
+        <span style="color:#059669;">■ Benar</span>
+        <span style="color:#dc2626;">■ Salah</span>
+        <span style="color:#64748b;">□ Belum Dijawab</span>
+      </div>
+      <div id="map-grid" class="map-grid"></div>
+    </div>
+
+    <!-- Question Container -->
+    <div id="question-card" class="card"></div>
+  </div>
+
+  <!-- SCREEN 3: RESULT -->
+  <div id="screen-result" class="card hidden">
+    <h2 style="text-align:center; color:#065f46; font-size:1.35rem;">🎉 Hasil Latihan ASAS 1</h2>
+    <p id="res-identity" style="text-align:center; font-weight:700; color:#475569; margin-top:4px;"></p>
+
+    <div class="score-circle">
+      <div class="score-val" id="res-score">0</div>
+      <div class="score-lbl">NILAI AKHIR</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box stat-correct">
+        <div style="font-size:1.6rem;" id="res-correct">0</div>
+        <div>Jawaban Benar</div>
+      </div>
+      <div class="stat-box stat-wrong">
+        <div style="font-size:1.6rem;" id="res-wrong">0</div>
+        <div>Jawaban Salah</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" onclick="toggleFullReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Ulangi Latihan Dari Awal</button>
+    </div>
+
+    <div id="full-review-container" class="hidden" style="margin-top:20px; border-top:2px dashed #cbd5e1; padding-top:16px;"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div id="bottom-nav" class="bottom-nav hidden">
+  <div class="bottom-nav-inner">
+    <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+    <button id="btn-finish" class="btn btn-danger" onclick="openConfirmModal()">🏁 Selesai</button>
+    <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">Berikutnya ➡️</button>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirm-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="font-size:2.6rem; margin-bottom:8px;">🤔</div>
+    <h3 style="color:#1e293b; font-size:1.15rem; line-height:1.4;">Apakah anda yakin akan mengumpulkan jawaban?</h3>
+    <p id="modal-unanswered-info" style="color:#64748b; font-size:0.9rem; margin-top:8px;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-warning" onclick="closeConfirmModal()">Teliti Jawaban Lagi</button>
+      <button class="btn btn-success" onclick="submitQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Web Audio API Synthesizer (No external audio files)
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playSound(isCorrect) {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.29);
+      });
+    } else {
+      [300, 220].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+        gain.gain.setValueAtTime(0.18, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.29);
+      });
+    }
+  } catch (e) {}
+}
+
+// 40 Soal Presisi Mengikuti Kisi-Kisi PJOK Kelas IV (2026/2027)
+const questions = [
+  // === PILIHAN GANDA (Nomor 1 - 20) ===
+  {
+    num: 1, type: 'PG', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak berpindah tempat',
+    text: `Gerak langkah berjalan yang dikombinasikan dengan lompatan dua kaki melewati penghalang rendah sangat bermanfaat untuk melatih ....`,
+    options: [
+      `Kekuatan otot leher dan kelenturan jari tangan`,
+      `Kekuatan otot tungkai, koordinasi gerak, dan keseimbangan tubuh saat mendarat`,
+      `Kecepatan mengayun lengan saat duduk di bangku`,
+      `Daya tahan pernapasan saat menahan napas di dalam air`
+    ],
+    answer: 1,
+    explanation: `Kombinasi berjalan dan melompat dua kaki melewati rintangan rendah melatih <b>kekuatan otot kaki (tungkai)</b>, koordinasi langkah-tolakan, serta <b>keseimbangan saat mendarat</b>.`
+  },
+  {
+    num: 2, type: 'PG', element: 'Ayo Bergerak', level: 'L1 (HOTS)', topic: 'Bergerak berpindah tempat',
+    text: `Dalam latihan estafet kelompok, setiap siswa diminta melakukan <b>kombinasi gerak jalan cepat dan lari</b> secara bergantian menuju garis batas. Manfaat utama dari latihan kombinasi gerak lokomotor tersebut adalah ....`,
+    options: [
+      `Meningkatkan daya tahan jantung-paru, kelincahan mengubah kecepatan gerak, dan kekuatan otot kaki`,
+      `Mengurangi kelenturan persendian lutut dan pergelangan kaki`,
+      `Membuat tubuh cepat lelah sehingga tidak perlu melakukan pemanasan`,
+      `Melatih kemampuan berdiri diam satu kaki tanpa bergerak`
+    ],
+    answer: 0,
+    explanation: `Kombinasi jalan cepat dan lari melatih <b>daya tahan kardiorespirasi (jantung dan paru-paru)</b>, kekuatan otot tungkai, serta kemampuan tubuh mengatur irama dan kecepatan berpindah tempat.`
+  },
+  {
+    num: 3, type: 'PG', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak tanpa berpindah tempat',
+    text: `Perhatikan gambar latihan gerakan berikut! Manfaat utama dari gerakan nonlokomotor pada gambar tersebut adalah ....`,
+    stimulus: `<svg viewBox="0 0 280 140" width="240" height="120" style="max-width:100%;">
+      <rect x="0" y="118" width="280" height="22" fill="#86efac" rx="4"/>
+      <!-- Person doing side trunk bend -->
+      <circle cx="152" cy="34" r="14" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+      <path d="M140 50 Q158 68 145 84" stroke="#0284c7" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M148 52 Q176 34 190 22" stroke="#0284c7" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M138 56 Q122 72 118 86" stroke="#0284c7" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <line x1="142" y1="84" x2="124" y2="118" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+      <line x1="148" y1="84" x2="168" y2="118" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M180 42 A35 35 0 0 1 182 70" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
+    </svg><div class="stimulus-caption">Gambar: Gerakan meliukkan badan ke samping kanan dan kiri</div>`,
+    options: [
+      `Melatih kelenturan otot pinggang dan tulang belakang agar tidak kaku`,
+      `Meningkatkan kecepatan berlari jarak jauh`,
+      `Melatih ketepatan menendang bola ke gawang`,
+      `Menguatkan otot jari-jari kaki saat melompat`
+    ],
+    answer: 0,
+    explanation: `Gerakan meliukkan badan ke samping termasuk gerak <b>nonlokomotor</b> (tanpa berpindah tempat) yang bermanfaat melatih <b>kelenturan otot pinggang dan punggung</b>.`
+  },
+  {
+    num: 4, type: 'PG', element: 'Ayo Bergerak', level: 'L1 (HOTS)', topic: 'Bergerak menggunakan benda',
+    text: `Perhatikan empat pernyataan tentang teknik <b>melempar bola</b> berikut:<br>
+    (1) Bola dipegang erat menggunakan jari-jari tangan, bukan menempel penuh pada telapak tangan.<br>
+    (2) Posisi kaki sejajar rapat dan badan kaku menghadap ke belakang saat melempar.<br>
+    (3) Salah satu kaki berada di depan dan badan sedikit condong ke belakang untuk mengambil awalan.<br>
+    (4) Pandangan mata diarahkan ke sasaran lemparan sebelum bola dilepaskan.<br><br>
+    Urutan status <b>Benar (B)</b> atau <b>Salah (S)</b> yang tepat untuk pernyataan (1), (2), (3), dan (4) adalah ....`,
+    options: [
+      `B – S – B – B`,
+      `B – B – S – B`,
+      `S – B – B – S`,
+      `B – S – S – B`
+    ],
+    answer: 0,
+    explanation: `Pernyataan (1) <b>Benar</b>, pernyataan (2) <b>Salah</b> (seharusnya kaki dibuka melangkah ke depan dan badan lentur), pernyataan (3) <b>Benar</b>, dan pernyataan (4) <b>Benar</b>. Jadi urutannya adalah <b>B – S – B – B</b>.`
+  },
+  {
+    num: 5, type: 'PG', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak di air',
+    text: `Permainan <b>hiu dan ikan kecil</b> di kolam renang dangkal sangat bermanfaat bagi siswa kelas IV untuk ....`,
+    options: [
+      `Melatih keberanian bergerak di dalam air, kelincahan berjalan/berlari di air, serta kerja sama`,
+      `Melatih teknik menyelam di kolam yang sangat dalam tanpa pengawasan`,
+      `Membuat siswa takut masuk ke dalam kolam renang`,
+      `Melatih kekuatan mengangkat beban berat di pinggir kolam`
+    ],
+    answer: 0,
+    explanation: `Permainan air seperti <i>hiu dan ikan kecil</i> merupakan latihan pengenalan air yang menyenangkan untuk menumbuhkan <b>keberanian, kelincahan bergerak di air, dan keceriaan</b>.`
+  },
+  {
+    num: 6, type: 'PG', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak di air',
+    text: `Sebelum masuk ke dalam kolam renang, setiap perenang dianjurkan membasahi seluruh anggota tubuh dengan air terlebih dahulu. Tujuan utama tindakan tersebut adalah ....`,
+    options: [
+      `Agar pakaian renang terlihat lebih berat`,
+      `Menyesuaikan suhu tubuh dengan suhu air kolam sehingga mencegah kram otot atau kaget dingin`,
+      `Menggantikan kegiatan pemanasan peregangan otot`,
+      `Membuat rambut menjadi sulit bergerak saat berenang`
+    ],
+    answer: 1,
+    explanation: `Membasahi tubuh sebelum berenang bertujuan membantu <b>adaptasi suhu tubuh terhadap suhu air kolam</b> agar tidak terjadi kejutan suhu maupun kram otot.`
+  },
+  {
+    num: 7, type: 'PG', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak menggunakan benda',
+    text: `Dalam pendidikan jasmani, gerak dasar yang dilakukan tubuh dengan menggunakan atau mengendalikan suatu alat atau benda (seperti bola atau pemukul) disebut gerak ....`,
+    options: [
+      `Lokomotor`,
+      `Nonlokomotor`,
+      `Manipulatif`,
+      `Statis`
+    ],
+    answer: 2,
+    explanation: `<b>Gerak manipulatif</b> adalah gerak dasar yang melibatkan penguasaan atau pengendalian suatu objek/benda menggunakan anggota tubuh.`
+  },
+  {
+    num: 8, type: 'PG', element: 'Ayo Bergerak', level: 'L1 (HOTS)', topic: 'Bergerak menggunakan benda',
+    text: `Perhatikan kelompok aktivitas gerak berikut:<br>
+    • Kelompok P: Berjalan, berlari, melompat, meloncat.<br>
+    • Kelompok Q: Membungkuk, memutar pinggang, mengayun lengan, menekuk lutut.<br>
+    • Kelompok R: Melempar bola, menangkap bola, menendang bola, memukul bola.<br><br>
+    Kelompok aktivitas yang seluruhnya merupakan contoh <b>gerak manipulatif</b> adalah ....`,
+    options: [
+      `Kelompok P`,
+      `Kelompok Q`,
+      `Kelompok R`,
+      `Kelompok P dan Q`
+    ],
+    answer: 2,
+    explanation: `<b>Melempar, menangkap, menendang, dan memukul bola (Kelompok R)</b> menggunakan benda/alat sehingga termasuk gerak manipulatif. Kelompok P adalah lokomotor dan Kelompok Q adalah nonlokomotor.`
+  },
+  {
+    num: 9, type: 'PG', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan net',
+    text: `Cara bermain yang tepat dalam <b>permainan lempar bola melewati net</b> secara beregu adalah ....`,
+    options: [
+      `Membawa bola berlari menerobos ke bawah net menuju area lawan`,
+      `Melemparkan bola melewati atas net agar jatuh di bidang lapangan lawan, sedangkan regu lawan berusaha menangkap dan mengembalikannya`,
+      `Menendang bola menyusuri tanah melewati kolong net`,
+      `Melempar bola keluar garis lapangan agar mendapat poin tertinggi`
+    ],
+    answer: 1,
+    explanation: `Dalam permainan net, kedua regu dipisahkan oleh net/jaring dan saling melemparkan bola <b>melewati atas net</b> ke area lawan tanpa menyentuh atau menerobos net.`
+  },
+  {
+    num: 10, type: 'PG', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan net',
+    text: `Pengertian dari <b>permainan net</b> adalah jenis permainan olahraga yang ....`,
+    options: [
+      `Dilakukan dengan saling merebut bola dan membawanya masuk ke gawang lawan`,
+      `Memisahkan kedua tim menggunakan jaring (net) di tengah lapangan dan mencetak angka dengan menjatuhkan bola di area lawan`,
+      `Menggunakan tongkat pemukul untuk memukul bola lalu berlari mengelilingi pos hinggap`,
+      `Melempar batu atau bola ke sasaran diam yang tersusun rapi`
+    ],
+    answer: 1,
+    explanation: `<b>Permainan net</b> memiliki ciri utama adanya pembatas jaring (net) di tengah lapangan yang memisahkan dua pemain atau regu yang bertanding (contoh: bola voli, bulu tangkis, tenis meja).`
+  },
+  {
+    num: 11, type: 'PG', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan target',
+    text: `Jenis permainan yang menuntut pemainnya mengarahkan objek (seperti bola) secara akurat untuk mengenai atau masuk ke suatu sasaran tertentu disebut permainan ....`,
+    options: [
+      `Permainan invasi`,
+      `Permainan target`,
+      `Permainan net`,
+      `Permainan bela diri`
+    ],
+    answer: 1,
+    explanation: `<b>Permainan target</b> berfokus pada ketepatan dan akurasi mengarahkan benda menuju sasaran tertentu (contoh: bola keranjang, lempar gelang, boling, panahan).`
+  },
+  {
+    num: 12, type: 'PG', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan kooperatif',
+    text: `Cara bermain yang benar dalam permainan kooperatif <b>"cacing bergerak"</b> bersama teman satu kelompok adalah ....`,
+    options: [
+      `Setiap siswa berlari sendiri-sendiri secepat mungkin tanpa memedulikan teman`,
+      `Siswa berbaris berbanjar sambil memegang pundak atau pinggang teman di depannya, lalu melangkah maju secara kompak mengikuti aba-aba tanpa terputus`,
+      `Saling mendorong teman hingga barisan terlepas`,
+      `Duduk melingkar sambil melempar bola ke luar lapangan`
+    ],
+    answer: 1,
+    explanation: `Dalam permainan <b>cacing bergerak</b>, anggota kelompok berbaris menyambung dan melangkah serempak agar barisan tidak terputus, melatih kekompakan dan kerja sama.`
+  },
+  {
+    num: 13, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1 (HOTS)', topic: 'Aktivitas Gerak Berirama',
+    text: `Perhatikan pernyataan berikut mengenai <b>aktivitas gerak berirama</b>:<br>
+    (1) Gerak berirama dilakukan mengikuti ketukan musik, hitungan, atau tepukan tangan.<br>
+    (2) Gerak berirama hanya boleh dilakukan dengan gerakan kaku dan terputus-putus.<br>
+    (3) Keserasian antara gerakan langkah kaki, ayunan lengan, dan irama menjadi kunci keindahan gerak.<br>
+    (4) Gerak berirama dapat dilakukan secara perorangan maupun berkelompok.<br><br>
+    Urutan <b>Benar (B)</b> atau <b>Salah (S)</b> yang tepat untuk keempat pernyataan di atas adalah ....`,
+    options: [
+      `B – S – B – B`,
+      `S – B – B – S`,
+      `B – B – S – B`,
+      `B – S – S – B`
+    ],
+    answer: 0,
+    explanation: `(1) <b>Benar</b>, (2) <b>Salah</b> (gerak berirama harus luwes dan berkesinambungan), (3) <b>Benar</b>, dan (4) <b>Benar</b>. Maka urutannya <b>B – S – B – B</b>.`
+  },
+  {
+    num: 14, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Gerak Berirama',
+    text: `Gerakan ayunan lengan ke depan dan ke belakang secara teratur dalam aktivitas gerak berirama bermanfaat untuk ....`,
+    options: [
+      `Melatih kelenturan sendi bahu dan otot lengan serta menjaga keseimbangan langkah kaki`,
+      `Mengeraskan otot leher agar sulit menoleh`,
+      `Mengurangi kelincahan gerak pergelangan tangan`,
+      `Melatih kekuatan otot perut saat tidur telentang`
+    ],
+    answer: 0,
+    explanation: `Ayunan lengan ke depan dan belakang melatih <b>kelenturan persendian bahu</b>, koordinasi tangan-kaki, dan keluwesan gerak berirama.`
+  },
+  {
+    num: 15, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Senam',
+    text: `Cara melakukan gerakan <b>sikap lilin</b> pada senam lantai yang benar adalah ....`,
+    options: [
+      `Berdiri tegak dengan satu kaki diangkat ke samping dan kedua tangan direntangkan`,
+      `Tidur telentang di atas matras, lalu angkat kedua kaki rapat lurus ke atas dengan pinggang ditopang oleh kedua tangan dan siku bertumpu di matras`,
+      `Berguling ke depan dengan dagu menempel ke dada`,
+      `Melompat melewati peti lompat dengan kedua tungkai dibuka lebar`
+    ],
+    answer: 1,
+    explanation: `<b>Sikap lilin</b> diawali tidur telentang, mengangkat kedua kaki lurus rapat vertikal ke atas menyerupai lilin, sementara kedua tangan menopang pinggang.`
+  },
+  {
+    num: 16, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Senam',
+    text: `Perhatikan gambar gerakan senam lantai berikut! Manfaat utama dari latihan gerakan pada gambar tersebut adalah ....`,
+    stimulus: `<svg viewBox="0 0 280 135" width="240" height="116" style="max-width:100%;">
+      <rect x="15" y="108" width="250" height="16" fill="#3b82f6" rx="4"/>
+      <!-- Airplane balance / sikap kapal terbang -->
+      <circle cx="195" cy="52" r="12" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5"/>
+      <line x1="183" y1="56" x2="128" y2="62" stroke="#059669" stroke-width="9" stroke-linecap="round"/>
+      <!-- Extended back leg -->
+      <line x1="128" y1="62" x2="72" y2="54" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+      <!-- Standing leg -->
+      <line x1="135" y1="62" x2="135" y2="108" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+      <!-- Outstretched arms -->
+      <line x1="168" y1="58" x2="152" y2="32" stroke="#059669" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="168" y1="58" x2="180" y2="82" stroke="#059669" stroke-width="5.5" stroke-linecap="round"/>
+    </svg><div class="stimulus-caption">Gambar: Gerakan sikap kapal terbang (bertumpu satu kaki)</div>`,
+    options: [
+      `Melatih keseimbangan statis tubuh dan kekuatan otot kaki tumpu`,
+      `Melatih kecepatan renang gaya bebas`,
+      `Melatih kekuatan pukulan jarak jauh`,
+      `Melatih kelenturan tulang punggung saat berguling ke belakang`
+    ],
+    answer: 0,
+    explanation: `Gambar menunjukkan <b>sikap kapal terbang</b> yang berfungsi melatih <b>keseimbangan statis tubuh</b> serta kekuatan otot tungkai penumpu.`
+  },
+  {
+    num: 17, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Manfaat dari <b>gerak langkah maju</b> dalam bela diri pencak silat adalah ....`,
+    options: [
+      `Menjauhkan diri dari arena pertandingan`,
+      `Mendekati sasaran atau posisi lawan secara seimbang untuk bersiap melakukan serangan maupun pembelaan`,
+      `Menghentikan pertandingan secara tiba-tiba`,
+      `Duduk beristirahat di tengah gelanggang`
+    ],
+    answer: 1,
+    explanation: `<b>Gerak langkah maju</b> berfungsi memindahkan posisi tubuh mendekati lawan dengan tetap menjaga kuda-kuda dan keseimbangan.`
+  },
+  {
+    num: 18, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Dalam pencak silat, gerakan tipuan atau perubahan arah langkah secara cepat yang dilakukan untuk mengelabui perhatian lawan disebut gerakan ....`,
+    options: [
+      `Mengecoh lawan (tipuan)`,
+      `Tangkisan atas`,
+      `Sikap hormat`,
+      `Duduk sila`
+    ],
+    answer: 0,
+    explanation: `Gerakan <b>mengecoh lawan</b> (gerak tipu) bertujuan mengalihkan fokus lawan sehingga pertahanan lawan terbuka.`
+  },
+  {
+    num: 19, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Teknik melakukan gerakan <b>kuda-kuda tengah</b> yang benar dalam pencak silat adalah ....`,
+    options: [
+      `Berdiri tegak dengan kedua tumit rapat dan lutut lurus kaku`,
+      `Membuka kedua kaki melebar ke samping, kedua lutut ditekuk rendah, dan berat badan ditumpukan secara seimbang di tengah`,
+      `Berdiri dengan satu kaki diangkat tinggi ke atas kepala`,
+      `Melompat-lompat kecil sambil memejamkan mata`
+    ],
+    answer: 1,
+    explanation: `Pada <b>kuda-kuda tengah</b>, kedua kaki dibuka lebar ke samping dan lutut ditekuk sehingga titik berat badan berada tepat di tengah untuk memperkokoh tumpuan.`
+  },
+  {
+    num: 20, type: 'PG', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Teknik <b>tangkisan</b> dalam pencak silat dilakukan dengan cara ....`,
+    options: [
+      `Mengadakan kontak langsung untuk membendung atau mengalihkan serangan tangan maupun kaki lawan menggunakan lengan atau tungkai`,
+      `Membiarkan serangan lawan mengenai bagian tubuh tanpa perlindungan`,
+      `Berlari keluar dari garis batas gelanggang`,
+      `Memegang bahu lawan dengan kedua tangan dari belakang`
+    ],
+    answer: 0,
+    explanation: `<b>Tangkisan</b> adalah usaha pembelaan diri dengan cara mengadakan kontak langsung untuk menahan atau membelokkan arah serangan lawan.`
+  },
+
+  // === ISIAN SINGKAT (Nomor 21 - 35) ===
+  {
+    num: 21, type: 'Isian', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak berpindah tempat',
+    text: `Saat melakukan gerakan melompat melewati rintangan gawang rendah, anggota tubuh yang digunakan untuk melakukan tolakan ke atas melewati gawang adalah kedua ....`,
+    fields: [{ label: 'Anggota tubuh penolak:', accepted: ['kaki', 'tungkai', 'kedua kaki', 'kedua tungkai'] }],
+    explanation: `Tolakan saat melompati rintangan gawang dilakukan menggunakan kekuatan otot <b>kaki / tungkai</b>, dan mendarat dengan lutut sedikit mengeper.`
+  },
+  {
+    num: 22, type: 'Isian', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak menggunakan benda',
+    text: `Saat menangkap <b>bola lambung</b> yang datang dari arah atas, posisi kedua telapak tangan dibuka menghadap ke arah datangnya bola membentuk seperti ....`,
+    fields: [{ label: 'Bentuk kedua telapak tangan saat menangkap bola lambung:', accepted: ['mangkuk', 'corong', 'kantong', 'setengah lingkaran'] }],
+    explanation: `Kedua telapak tangan direnggangkan dan dirapatkan membentuk seperti <b>mangkuk</b> (atau corong) menghadap ke atas untuk meredam laju bola lambung.`
+  },
+  {
+    num: 23, type: 'Isian', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak menggunakan benda',
+    text: `Untuk menangkap <b>bola menggelinding</b> di atas tanah dengan aman agar bola tidak lolos ke belakang, posisi badan harus dibungkukkan dengan lutut ditekuk atau bertumpu pada satu ....`,
+    fields: [{ label: 'Bagian kaki yang bertumpu di tanah:', accepted: ['lutut', 'dengkul'] }],
+    explanation: `Saat menangkap bola menggelinding, badan membungkuk rendah atau salah satu <b>lutut</b> bertumpu di tanah untuk menutup ruang lolosnya bola.`
+  },
+  {
+    num: 24, type: 'Isian', element: 'Ayo Bermain', level: 'L1', topic: 'Bergerak di air',
+    text: `Tuliskan salah satu contoh permainan pengenalan air yang menyenangkan dilakukan bersama teman di kolam renang dangkal!`,
+    fields: [{ label: 'Nama permainan di air:', accepted: ['hiu dan ikan kecil', 'jala ikan', 'kucing dan tikus', 'bola air', 'estafet air', 'kereta api air', 'tebak-tebakan di air', 'menyelam mengambil koin'] }],
+    explanation: `Contoh permainan di dalam air antara lain permainan <b>hiu dan ikan kecil</b>, <b>jala ikan</b>, atau <b>estafet bola di air</b>.`
+  },
+  {
+    num: 25, type: 'Isian', element: 'Ayo Bermain', level: 'L1', topic: 'Bergerak di air',
+    text: `Kegiatan awal sebelum berenang yang dilakukan dengan cara duduk di tepi kolam sambil menggerak-gerakkan kaki di air dan membasahi wajah bertujuan untuk .... diri dengan air.`,
+    fields: [{ label: 'Lengkapi kata yang tepat:', accepted: ['membiasakan', 'menyesuaikan', 'beradaptasi', 'mengenalkan'] }],
+    explanation: `Duduk di tepi kolam sambil memercikkan air ke tubuh merupakan latihan <b>membiasakan</b> (adaptasi/pengenalan) diri dengan air.`
+  },
+  {
+    num: 26, type: 'Isian', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan invasi',
+    text: `Permainan beregu yang bertujuan menyerang wilayah pertahanan lawan untuk memasukkan bola ke gawang atau keranjang lawan sambil mempertahankan wilayah sendiri disebut permainan ....`,
+    fields: [{ label: 'Nama jenis permainan tersebut:', accepted: ['invasi', 'permainan invasi'] }],
+    explanation: `<b>Permainan invasi</b> (contoh: sepak bola, bola basket, bola tangan) adalah permainan menyerang daerah lawan untuk mencetak angka.`
+  },
+  {
+    num: 27, type: 'Isian', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan target',
+    text: `Dalam permainan target <b>bola keranjang</b>, setiap pemain berusaha mencetak poin dengan cara .... bola secara akurat ke dalam keranjang sasaran.`,
+    fields: [{ label: 'Gerakan mengarahkan bola ke keranjang:', accepted: ['melempar', 'melemparkan', 'memasukkan'] }],
+    explanation: `Pemain mencetak angka dengan cara <b>melempar</b> atau memasukkan bola ke dalam keranjang target.`
+  },
+  {
+    num: 28, type: 'Isian', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan lapangan',
+    text: `Dalam permainan lapangan <b>pukul bulu</b> (permainan pemukul dan pelari), setelah pemain berhasil memukul kok/bola ke area lapangan, pemain harus segera berlari menuju .... untuk mengamankan nilai.`,
+    fields: [{ label: 'Tempat tujuan lari pemain setelah memukul:', accepted: ['pos', 'base', 'tiang hinggap', 'pos hinggap', 'markas'] }],
+    explanation: `Ciri permainan lapangan seperti pukul bulu dan kasti adalah memukul objek lalu berlari menuju <b>pos / tiang hinggap (base)</b>.`
+  },
+  {
+    num: 29, type: 'Isian', element: 'Ayo Bermain', level: 'L1', topic: 'Permainan kooperatif',
+    text: `Jenis permainan yang lebih mengutamakan kekompakan, saling membantu, dan <b>kerja ...</b> antaranggota kelompok untuk mencapai tujuan bersama disebut permainan kooperatif.`,
+    fields: [{ label: 'Lengkapi kata "kerja ...":', accepted: ['sama', 'kerja sama', 'kerjasama'] }],
+    explanation: `Permainan kooperatif menekankan <b>kerja sama</b> tim dibandingkan persaingan individu.`
+  },
+  {
+    num: 30, type: 'Isian', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Senam',
+    text: `Saat melakukan gerakan <b>lompat kangkang</b> melewati peti lompat, posisi kedua tungkai (kaki) ketika melayang di atas peti lompat dibuka lebar ke arah ....`,
+    fields: [{ label: 'Arah bukaan kedua kaki saat lompat kangkang:', accepted: ['samping', 'kanan dan kiri', 'kiri dan kanan', 'samping kanan dan kiri'] }],
+    explanation: `Pada gerakan <b>lompat kangkang</b>, kedua tangan bertumpu pada peti lompat sambil membuka kedua kaki lebar ke <b>samping kanan dan kiri</b>.`
+  },
+  {
+    num: 31, type: 'Isian', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Tuliskan salah satu contoh gerakan <b>tendangan</b> dasar dalam seni bela diri pencak silat!`,
+    fields: [{ label: 'Nama contoh tendangan pencak silat:', accepted: ['tendangan lurus', 'tendangan depan', 'tendangan sabit', 'tendangan t', 'tendangan samping', 'tendangan belakang', 'lurus', 'sabit', 't'] }],
+    explanation: `Contoh gerakan tendangan dalam pencak silat meliputi <b>tendangan lurus (depan)</b>, <b>tendangan sabit</b>, dan <b>tendangan T</b>.`
+  },
+  {
+    num: 32, type: 'Isian', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Gerak Berirama',
+    text: `Salah satu ciri utama aktivitas gerak berirama adalah seluruh rangkaian gerakannya dilakukan secara luwes mengikuti ketukan .... atau hitungan.`,
+    fields: [{ label: 'Pengiring ketukan gerak berirama:', accepted: ['musik', 'irama', 'lagu', 'tepukan'] }],
+    explanation: `Gerak berirama selalu selaras dengan ketukan <b>musik</b>, irama lagu, atau hitungan.`
+  },
+  {
+    num: 33, type: 'Isian', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Tuliskan salah satu contoh <b>gerak dasar</b> dalam pencak silat (selain tendangan)!`,
+    fields: [{ label: 'Nama gerak dasar pencak silat:', accepted: ['kuda-kuda', 'pola langkah', 'pukulan', 'tangkisan', 'elakan', 'sikap pasang', 'langkah'] }],
+    explanation: `Gerak dasar pencak silat meliputi <b>kuda-kuda</b>, <b>sikap pasang</b>, <b>pola langkah</b>, <b>pukulan</b>, <b>tangkisan</b>, dan <b>elakan</b>.`
+  },
+  {
+    num: 34, type: 'Isian', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Senam',
+    text: `Latihan gerak <b>guling depan</b> di atas matras bermanfaat untuk melatih .... otot punggung dan tulang belakang serta keseimbangan tubuh.`,
+    fields: [{ label: 'Manfaat bagi otot punggung dan tulang belakang:', accepted: ['kelenturan', 'kelentukan', 'fleksibilitas'] }],
+    explanation: `Gerak guling depan melatih <b>kelenturan</b> otot punggung, leher, dan tulang belakang.`
+  },
+  {
+    num: 35, type: 'Isian', element: 'Ayo, Merangkai Gerak', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Tuliskan salah satu contoh <b>sikap dasar</b> dalam pencak silat (misalnya sikap berdiri atau sikap pasang)!`,
+    fields: [{ label: 'Nama sikap dasar pencak silat:', accepted: ['sikap berdiri', 'sikap pasang', 'sikap hormat', 'sikap tegak', 'sikap duduk', 'sikap kuda-kuda', 'pasang', 'tegak', 'hormat'] }],
+    explanation: `Contoh sikap dasar dalam pencak silat adalah <b>sikap tegak</b>, <b>sikap hormat</b>, dan <b>sikap pasang</b>.`
+  },
+
+  // === URAIAN (Nomor 36 - 40) ===
+  {
+    num: 36, type: 'Uraian', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak menggunakan benda',
+    text: `Sebutkan <b>3 variasi gerakan melempar dan menangkap bola</b> yang dapat dipraktikkan bersama teman!`,
+    fields: [
+      { label: '1. Variasi lempar-tangkap pertama:', keywords: ['lambung', 'atas', 'dada', 'mendatar', 'bawah', 'pantul', 'menyusur'] },
+      { label: '2. Variasi lempar-tangkap kedua:', keywords: ['lambung', 'atas', 'dada', 'mendatar', 'bawah', 'pantul', 'menyusur'] },
+      { label: '3. Variasi lempar-tangkap ketiga:', keywords: ['lambung', 'atas', 'dada', 'mendatar', 'bawah', 'pantul', 'menyusur'] }
+    ],
+    explanation: `Tiga variasi gerakan melempar dan menangkap bola antara lain:<br>1. <b>Lempar tangkap bola melambung (dari atas)</b>.<br>2. <b>Lempar tangkap bola mendatar (setinggi dada)</b>.<br>3. <b>Lempar tangkap bola menyusur tanah / pantul (rendah)</b>.`
+  },
+  {
+    num: 37, type: 'Uraian', element: 'Ayo Bergerak', level: 'L1', topic: 'Bergerak menggunakan benda',
+    text: `Jelaskan <b>2 aturan permainan</b> yang harus dipatuhi pemain dalam permainan <b>bola tendang</b> (sepak bola mini)!`,
+    fields: [
+      { label: '1. Aturan permainan pertama:', keywords: ['tangan', 'kaki', 'gawang', 'garis', 'sportif', 'curang', 'tendang'] },
+      { label: '2. Aturan permainan kedua:', keywords: ['tangan', 'kaki', 'gawang', 'garis', 'sportif', 'curang', 'gol', 'poin'] }
+    ],
+    explanation: `Dua aturan dalam permainan bola tendang:<br>1. <b>Pemain lapangan tidak diperbolehkan menyentuh bola menggunakan tangan atau lengan</b> (kecuali penjaga gawang di daerahnya).<br>2. <b>Setiap tim berusaha mencetak gol dengan menendang bola masuk ke gawang lawan</b> serta bermain sportif tanpa mendorong atau menjegal lawan.`
+  },
+  {
+    num: 38, type: 'Uraian', element: 'Ayo Bergerak', level: 'L1', topic: 'Permainan target',
+    text: `Jelaskan <b>pengertian permainan target</b> beserta <b>2 contoh</b> permainannya!`,
+    fields: [
+      { label: '1. Pengertian permainan target:', keywords: ['sasaran', 'target', 'ketepatan', 'akurasi', 'mengarahkan', 'mengenai'] },
+      { label: '2. Dua contoh permainan target:', keywords: ['keranjang', 'gelang', 'boling', 'kaleng', 'panahan', 'kelereng', 'golf', 'bocce'] }
+    ],
+    explanation: `1. <b>Pengertian:</b> Permainan target adalah permainan yang menuntut ketepatan (akurasi) dan konsentrasi pemain untuk mengarahkan benda mengenai atau masuk ke suatu sasaran tertentu.<br>2. <b>Contoh:</b> Permainan bola keranjang, lempar gelang ke sasaran, lempar bola ke susunan kaleng, atau boling.`
+  },
+  {
+    num: 39, type: 'Uraian', element: 'Ayo Bermain', level: 'L1', topic: 'Aktivitas Senam',
+    text: `Sebutkan <b>3 variasi gerak dasar langkah kaki</b> dalam aktivitas gerak berirama/senam irama!`,
+    fields: [
+      { label: '1. Variasi langkah kaki pertama:', keywords: ['biasa', 'rapat', 'depan', 'samping', 'keseimbangan', 'silang', 'ganti'] },
+      { label: '2. Variasi langkah kaki kedua:', keywords: ['biasa', 'rapat', 'depan', 'samping', 'keseimbangan', 'silang', 'ganti'] },
+      { label: '3. Variasi langkah kaki ketiga:', keywords: ['biasa', 'rapat', 'depan', 'samping', 'keseimbangan', 'silang', 'ganti'] }
+    ],
+    explanation: `Tiga variasi gerak dasar langkah kaki dalam gerak berirama:<br>1. <b>Langkah biasa (looppas)</b>.<br>2. <b>Langkah rapat (bijtrekpas)</b>.<br>3. <b>Langkah samping (zijpas)</b> atau <b>langkah keseimbangan (balanspas)</b>.`
+  },
+  {
+    num: 40, type: 'Uraian', element: 'Ayo Bermain', level: 'L1', topic: 'Aktivitas Bela Diri',
+    text: `Sebutkan <b>3 contoh gerak pukulan</b> dalam seni bela diri pencak silat!`,
+    fields: [
+      { label: '1. Jenis pukulan pertama:', keywords: ['lurus', 'depan', 'bandul', 'samping', 'melingkar', 'tegak', 'tinju'] },
+      { label: '2. Jenis pukulan kedua:', keywords: ['lurus', 'depan', 'bandul', 'samping', 'melingkar', 'tegak', 'tinju'] },
+      { label: '3. Jenis pukulan ketiga:', keywords: ['lurus', 'depan', 'bandul', 'samping', 'melingkar', 'tegak', 'tinju'] }
+    ],
+    explanation: `Tiga contoh gerak pukulan dalam pencak silat:<br>1. <b>Pukulan lurus (depan)</b>.<br>2. <b>Pukulan bandul (ayunan dari bawah ke atas)</b>.<br>3. <b>Pukulan melingkar / pukulan samping</b>.`
+  }
+];
+
+let state = {
+  nama: '',
+  kelas: '',
+  currentIdx: 0,
+  answers: {},
+  evaluated: {},
+  timeLeft: 120 * 60,
+  timerId: null
+};
+
+function startQuiz() {
+  const nama = document.getElementById('input-nama').value.trim();
+  const kelas = document.getElementById('input-kelas').value.trim();
+  if (!nama || !kelas) {
+    document.getElementById('start-error').style.display = 'block';
+    return;
+  }
+  state.nama = nama;
+  state.kelas = kelas;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-exam').classList.remove('hidden');
+  document.getElementById('bottom-nav').classList.remove('hidden');
+  document.getElementById('disp-student').textContent = `${nama} • Kelas ${kelas}`;
+  buildMap();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const h = Math.floor(state.timeLeft / 3600);
+  const m = Math.floor((state.timeLeft % 3600) / 60);
+  const s = state.timeLeft % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `⏱️ ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (state.timeLeft <= 300) el.classList.add('urgent');
+}
+
+function buildMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = questions.map((q, idx) => {
+    let cls = 'map-btn';
+    if (idx === state.currentIdx) cls += ' active';
+    if (state.evaluated[idx] === true) cls += ' answered-correct';
+    else if (state.evaluated[idx] === false) cls += ' answered-wrong';
+    return `<button class="${cls}" onclick="goToQuestion(${idx})">${q.num}</button>`;
+  }).join('');
+  const answeredCount = Object.keys(state.evaluated).length;
+  document.getElementById('disp-progress').textContent = `Terjawab: ${answeredCount} / ${questions.length}`;
+}
+
+function toggleMap() {
+  document.getElementById('question-map-card').classList.toggle('hidden');
+}
+
+function goToQuestion(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  buildMap();
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) goToQuestion(state.currentIdx - 1);
+}
+
+function nextQuestion() {
+  if (state.currentIdx < questions.length - 1) goToQuestion(state.currentIdx + 1);
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = questions[idx];
+  const card = document.getElementById('question-card');
+  const isEvaluated = idx in state.evaluated;
+  const isCorrect = state.evaluated[idx];
+
+  const typeLabel = q.type === 'PG' ? 'Pilihan Ganda' :
+                    q.type === 'Isian' ? 'Isian Singkat' : 'Uraian';
+
+  let bodyHTML = `
+    <div class="q-header">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span class="q-num-badge">Soal No. ${q.num}</span>
+        <span class="q-type-badge">${typeLabel}</span>
+      </div>
+      <span class="q-elem-badge">${q.element} • ${q.level}</span>
+    </div>
+    <div style="font-size:0.84rem; color:#64748b; font-weight:700; margin-bottom:8px;">Materi Pokok: ${q.topic}</div>
+    <div class="q-text">${q.text}</div>
+  `;
+
+  if (q.stimulus) {
+    bodyHTML += `<div class="stimulus-box">${q.stimulus}</div>`;
+  }
+
+  if (q.type === 'PG') {
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAns = state.answers[idx];
+    bodyHTML += `<div class="options-list">`;
+    q.options.forEach((opt, oIdx) => {
+      let cls = 'option-item';
+      if (userAns === oIdx) cls += ' selected';
+      if (isEvaluated) {
+        if (oIdx === q.answer) cls += ' correct-opt';
+        else if (userAns === oIdx && oIdx !== q.answer) cls += ' wrong-opt';
+      }
+      bodyHTML += `
+        <div class="${cls}" onclick="selectPG(${idx}, ${oIdx})">
+          <div class="opt-marker">${letters[oIdx]}</div>
+          <div class="opt-label-text">${opt}</div>
+        </div>`;
+    });
+    bodyHTML += `</div>`;
+  } else {
+    const savedVals = state.answers[idx] || q.fields.map(() => '');
+    bodyHTML += `<div class="input-boxes-wrap">`;
+    q.fields.forEach((f, fIdx) => {
+      const inpId = `inp-${idx}-${fIdx}`;
+      if (q.type === 'Uraian') {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <textarea id="${inpId}" class="answer-textarea"
+                      oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                      placeholder="Tuliskan jawabanmu di sini...">${savedVals[fIdx] || ''}</textarea>
+          </div>`;
+      } else {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <input type="text" id="${inpId}" class="answer-input" value="${savedVals[fIdx] || ''}"
+                   oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                   placeholder="Ketik jawaban di sini...">
+          </div>`;
+      }
+    });
+    bodyHTML += `</div>
+      <button class="btn btn-success" style="margin-top:12px; width:100%;" onclick="checkTextAnswer(${idx})">✔️ Periksa Jawaban</button>`;
+  }
+
+  if (isEvaluated) {
+    bodyHTML += `
+      <div class="feedback-box ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+        <div class="feedback-title">${isCorrect ? '✅ JAWABAN BENAR' : '❌ JAWABAN SALAH'}</div>
+        <div class="feedback-exp"><strong>Pembahasan:</strong><br>${q.explanation}</div>
+      </div>`;
+  }
+
+  card.innerHTML = bodyHTML;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-prev').style.opacity = idx === 0 ? '0.5' : '1';
+  document.getElementById('btn-next').disabled = idx === questions.length - 1;
+  document.getElementById('btn-next').style.opacity = idx === questions.length - 1 ? '0.5' : '1';
+}
+
+function selectPG(qIdx, oIdx) {
+  state.answers[qIdx] = oIdx;
+  const isCorrect = oIdx === questions[qIdx].answer;
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function saveTextInput(qIdx, fIdx, val) {
+  if (!state.answers[qIdx]) state.answers[qIdx] = questions[qIdx].fields.map(() => '');
+  state.answers[qIdx][fIdx] = val;
+}
+
+function normalizeStr(s) {
+  return String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+function checkTextAnswer(qIdx) {
+  const q = questions[qIdx];
+  const vals = state.answers[qIdx] || [];
+  if (vals.some(v => !v || !v.trim())) {
+    alert('Harap lengkapi semua kotak jawaban terlebih dahulu!');
+    return;
+  }
+
+  // Untuk soal uraian 3 poin (36, 39, 40), pastikan ketiga jawaban berbeda & mengandung kata kunci
+  if ([36, 39, 40].includes(q.num)) {
+    const normVals = vals.map(v => normalizeStr(v));
+    const uniqueCount = new Set(normVals).size;
+    const allMatch = q.fields.every((f, i) => normVals[i].length >= 4 && f.keywords.some(kw => normVals[i].includes(kw)));
+    const isCorrect = allMatch && uniqueCount === 3;
+    state.evaluated[qIdx] = isCorrect;
+    playSound(isCorrect);
+    renderQuestion();
+    buildMap();
+    return;
+  }
+
+  const isCorrect = q.fields.every((f, i) => {
+    const userVal = normalizeStr(vals[i]);
+    if (f.accepted) {
+      return f.accepted.some(acc => normalizeStr(acc) === userVal);
+    } else if (f.keywords) {
+      return userVal.length >= 4 && f.keywords.some(kw => userVal.includes(kw.toLowerCase()));
+    }
+    return false;
+  });
+
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function openConfirmModal() {
+  const answered = Object.keys(state.evaluated).length;
+  const remaining = questions.length - answered;
+  document.getElementById('modal-unanswered-info').textContent =
+    remaining > 0 ? `Masih ada ${remaining} soal yang belum diperiksa/dijawab.` : `Semua 40 soal sudah dikerjakan dengan baik!`;
+  document.getElementById('confirm-modal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirm-modal').classList.remove('show');
+}
+
+function submitQuiz() {
+  closeConfirmModal();
+  if (state.timerId) clearInterval(state.timerId);
+
+  let correctCount = 0;
+  questions.forEach((q, idx) => {
+    if (state.evaluated[idx] === true) correctCount++;
+  });
+  const wrongCount = questions.length - correctCount;
+  const score = Math.round((correctCount / questions.length) * 100);
+
+  document.getElementById('screen-exam').classList.add('hidden');
+  document.getElementById('bottom-nav').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  document.getElementById('res-identity').textContent = `${state.nama} • Kelas ${state.kelas}`;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-correct').textContent = correctCount;
+  document.getElementById('res-wrong').textContent = wrongCount;
+}
+
+function toggleFullReview() {
+  const cont = document.getElementById('full-review-container');
+  cont.classList.toggle('hidden');
+  if (!cont.classList.contains('hidden') && !cont.innerHTML) {
+    cont.innerHTML = `<h3 style="color:#065f46; margin-bottom:12px;">Pembahasan Lengkap 40 Soal</h3>` +
+      questions.map((q, idx) => {
+        const ok = state.evaluated[idx] === true;
+        return `
+          <div style="border:2px solid ${ok ? '#6ee7b7' : '#fca5a5'}; background:${ok ? '#f0fdf4' : '#fef2f2'}; border-radius:14px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:800; color:${ok ? '#065f46' : '#991b1b'}; margin-bottom:4px;">
+              No. ${q.num} (${q.type} • ${q.element} • ${q.level}) — ${ok ? '✅ BENAR' : '❌ SALAH / BELUM DIJAWAB'}
+            </div>
+            <div style="font-size:0.95rem; font-weight:600; margin-bottom:6px;">${q.text}</div>
+            ${q.stimulus ? `<div class="stimulus-box">${q.stimulus}</div>` : ''}
+            <div style="font-size:0.92rem; background:#fff; padding:9px 11px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Pembahasan:</strong><br>${q.explanation}
+            </div>
+          </div>`;
+      }).join('');
+  }
+}
+</script>
+</body>
+</html>
